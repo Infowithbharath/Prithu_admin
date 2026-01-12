@@ -1,0 +1,652 @@
+/* ... (Keep existing styles) ... */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ... (Previous styles generally same, just adding handle styles) ... */
+
+.studio-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.studio-header {
+  height: 50px;
+  background: #1f1f1f;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.brand {
+  font-weight: 700;
+  color: #fff;
+  font-size: 14px;
+}
+
+.publish-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publish-btn:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* SIDEBARS */
+.left-sidebar,
+.right-sidebar {
+  width: 260px;
+  background: #1f1f1f;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #333;
+}
+
+.right-sidebar {
+  border-right: none;
+  border-left: 1px solid #333;
+}
+
+.sidebar-tabs {
+  display: flex;
+  border-bottom: 1px solid #333;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: #fff;
+  border-bottom-color: #2563eb;
+  background: #252525;
+}
+
+.sidebar-content {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.widget-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* UPLOAD */
+.upload-box {
+  background: #2a2a2a;
+  border: 1px dashed #444;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-box:hover {
+  border-color: #777;
+  background: #333;
+}
+
+.mini-preview {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* LAYERS */
+.layer-row {
+  padding: 8px;
+  background: #252525;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.layer-row:hover {
+  background: #303030;
+}
+
+.layer-row.sub {
+  margin-left: 10px;
+  opacity: 0.8;
+}
+
+/* FORMS */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+  color: #aaa;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: #121212;
+  border: 1px solid #333;
+  padding: 8px;
+  color: white;
+  font-size: 12px;
+  border-radius: 2px;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* CANVAS */
+.canvas-area {
+  flex: 1;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: radial-gradient(#222 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.phone-frame {
+  background: #000;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 10px #111, 0 20px 50px rgba(0, 0, 0, 0.5);
+  border-radius: 30px;
+}
+
+/* LAYERS ON CANVAS */
+.layer-media {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder {
+  color: #333;
+  font-weight: 600;
+}
+
+.canvas-el {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+}
+
+.canvas-el:active {
+  cursor: grabbing;
+}
+
+/* Selection Box & Resizers */
+.canvas-el.sel {
+  outline: 1px solid #2563eb;
+  z-index: 100;
+}
+
+.resizer {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border: 1px solid #2563eb;
+  position: absolute;
+  pointer-events: auto;
+  z-index: 101;
+}
+
+/* Corners */
+.resizer.nw {
+  top: -4px;
+  left: -4px;
+  cursor: nw-resize;
+}
+
+.resizer.ne {
+  top: -4px;
+  right: -4px;
+  cursor: ne-resize;
+}
+
+.resizer.sw {
+  bottom: -4px;
+  left: -4px;
+  cursor: sw-resize;
+}
+
+.resizer.se {
+  bottom: -4px;
+  right: -4px;
+  cursor: se-resize;
+}
+
+/* Edges (Optional, but good for "cornors and edges") */
+.resizer.n {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: n-resize;
+}
+
+.resizer.s {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: s-resize;
+}
+
+.resizer.e {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: e-resize;
+}
+
+.resizer.w {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: w-resize;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #ccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  border: 2px solid white;
+}
+
+/* FOOTER */
+.footer-container {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-container.sel-container {
+  outline: 2px solid #2563eb;
+}
+
+.resizer-handle {
+  position: absolute;
+  top: -5px;
+  width: 100%;
+  height: 10px;
+  cursor: ns-resize;
+  z-index: 20;
+}
+
+/* Footer specific top handle */
+
+.text-el {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre-wrap;
+}
+
+.text-el:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mock-social {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+}
+
+/* ZOOM */
+.zoom-dock {
+  position: absolute;
+  bottom: 20px;
+  background: #222;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  align-items: center;
+  border: 1px solid #333;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: white;
+}
+
+/* PROPERTIES */
+.empty-prop {
+  padding: 20px;
+  font-size: 12px;
+  color: #555;
+  text-align: center;
+}
+
+.prop-group {
+  margin-bottom: 20px;
+  padding: 0 16px;
+}
+
+.prop-header {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.coord-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.coord-item {
+  background: #121212;
+  border: 1px solid #333;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.color-swatch {
+  height: 30px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+
+/* PREVIEW MODAL */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #1f1f1f;
+  padding: 24px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  border: 1px solid #333;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.preview-media-container {
+  width: 100%;
+  height: 300px;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #333;
+}
+
+.preview-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #333;
+  color: #e0e0e0;
+  border: 1px solid #444;
+}
+
+.btn-secondary:hover {
+  background: #444;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #888;
+}
+
+/* ANIMATION KEYFRAMES - FROM OFF-SCREEN */
+@keyframes slideInN {
+  from {
+    transform: translateY(-400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInNE {
+  from {
+    transform: translate(400px, -400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInE {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInSE {
+  from {
+    transform: translate(400px, 400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInS {
+  from {
+    transform: translateY(400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInSW {
+  from {
+    transform: translate(-400px, 400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInW {
+  from {
+    transform: translateX(-400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInNW {
+  from {
+    transform: translate(-400px, -400px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+/* Animation Classes with Variable Speed */
+.anim-n {
+  animation: slideInN var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-ne {
+  animation: slideInNE var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-e {
+  animation: slideInE var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-se {
+  animation: slideInSE var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-s {
+  animation: slideInS var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-sw {
+  animation: slideInSW var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-w {
+  animation: slideInW var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.anim-nw {
+  animation: slideInNW var(--anim-speed, 0.8s) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.btn-ghost:hover {
+  color: #bbb;
+}
